@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolos Caseirinhos - Delícias da Paty</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Bolos Caseirinhos</h1>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Início</a></li>
+<li><a href="bolo-recheado.html">Bolos Recheados</a></li>
+<li><a href="cuca-tortas.html">Cucas e Tortas</a></li>
+<li><a href="carrinho.html">Carrinho 🛒</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<div class="menu">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <img src="imagens/caseirinho-chocolate II.jpg">
+    <h3>Caseirinho de Chocolate</h3>
+    <p class="price">R$ 17,00</p>
+
+    <div class="controls">
+      <input type="number" id="c1" value="1" min="1">
+
+      <button class="btn" onclick="addtocart('Caseirinho de Chocolate', 17, 'c1', 'imagens/caseirinho-chocolate II.jpg', 'un')">
+  <i class="fa-solid fa-cart-plus"></i> Adicionar
+</button>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <img src="imagens/caseirinho-de-morango.jpg">
+    <h3>Caseirinho de Morango</h3>
+    <p class="price">R$ 20,00</p>
+
+    <div class="controls">
+      <input type="number" id="c2" value="1" min="1">
+
+      <button class="btn" onclick="addtocart('Caseirinho de Morango', 20, 'c2', 'un')">
+        <i class="fa-solid fa-cart-plus"></i> Adicionar
+      </button>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <img src="imagens/caseirinho-de-cenoura.jpg">
+    <h3>Caseirinho de Cenoura</h3>
+    <p class="price">R$ 20,00</p>
+
+    <div class="controls">
+      <input type="number" id="c3" value="1" min="1">
+
+      <button class="btn" onclick="addtocart('Caseirinho de Cenoura', 20, 'c3', 'un')">
+        <i class="fa-solid fa-cart-plus"></i> Adicionar
+      </button>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <img src="imagens/Caseirinhos-de-limãooo.jpg">
+    <h3>Caseirinho de Limão</h3>
+    <p class="price">R$ 18,00</p>
+
+    <div class="controls">
+      <input type="number" id="c4" value="1" min="1">
+
+      <button class="btn" onclick="addtocart('Caseirinho de Limão', 18, 'c4', 'un')">
+        <i class="fa-solid fa-cart-plus"></i> Adicionar
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div id="aviso-carrinho"></div>
+
+<div style="margin-top:20px;">
+  <button class="btn" onclick="window.location.href='index.html'">Voltar ao início</button>
+  <button class="btn" onclick="window.location.href='carrinho.html'">Ver carrinho</button>
+</div>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

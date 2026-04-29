@@ -1,0 +1,136 @@
+body {
+  font-family: 'Segoe UI', Tahoma;
+  margin: 0;
+  background: linear-gradient(to bottom right, #f7cfcf, #fff4e6);
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+  background-color: #fde2d2;
+}
+
+.logo {
+  width: 140px;
+}
+
+/* MENU */
+nav {
+  background-color: #f9c7aa;
+  padding: 10px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #5a2d0c;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* TITULOS */
+h1, h2 {
+  color: #8b4513;
+  text-align: center;
+}
+
+/* CARDS */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  width: 250px;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.price {
+  color: #d2691e;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* QUANTIDADE + BOTÃO LADO A LADO */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.controls input {
+  width: 60px;
+  padding: 5px;
+}
+
+.btn {
+  background-color: #f3b889;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background-color: #e6a96b;
+}
+
+/* AVISO */
+#aviso-carrinho {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+}

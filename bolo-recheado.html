@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bolos Recheados - Delícias da Paty</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Segoe UI';
+      margin: 0;
+      background: #fff4e6;
+    }
+
+    header {
+      background: #fde2d2;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #f9c7aa;
+      padding: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 250px;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .promo-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background: #f3b889;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #cart-info {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #aviso-carrinho {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: green;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Bolos Recheados</h1>
+</header>
+
+<nav>
+  <ul>
+  <li><a href="index.html">Início</a></li>
+<li><a href="caseirinho.html">caseirinho</a></li>
+<li><a href="cuca-tortas.html">Cucas e Tortas</a></li>
+<li><a href="carrinho.html">Carrinho 🛒</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="menu">
+
+  <div class="card">
+    <span class="promo-label">Promoção</span>
+    <img src="imagens/bolo-chocolate-belga.png">
+    <h3>Bolo de Chocolate</h3>
+    <p>R$ 35,00 / kg</p>
+    <input type="number" id="b1" value="1" min="0.5" step="0.5">
+
+<button onclick="addtocart('Bolo de Chocolate', 35, 'b1', 'kg')">
+  Adicionar
+</button>
+  </div>
+
+  <div class="card">
+    <span class="promo-label">Promoção</span>
+    <img src="imagens/Ninho-com-morango.png">
+    <h3>Bolo Ninho com Morango</h3>
+    <p>R$ 37,00 / kg</p>
+   <input type="number" id="b1" value="1" min="0.5" step="0.5">
+
+<button onclick="addtocart('Bolo Ninho com Morango', 35, 'b1', 'kg')">
+  Adicionar
+</button>
+  </div>
+
+  <div class="card">
+    <img src="imagens/bolo-churros.jpg">
+    <h3>Bolo de churros</h3>
+    <p>R$ 40,00 / kg</p>
+    <input type="number" id="b1" value="1" min="0.5" step="0.5">
+
+<button onclick="addtocart('Bolo de churros', 35, 'b1', 'kg')">
+  Adicionar
+</button>
+  </div>
+
+  <div class="card">
+    <img src="imagens/bolo-red-velvet.webp">
+    <h3>Bolo Red Velvet</h3>
+    <p>R$ 55,00 / kg</p>
+    <input type="number" id="b1" value="1" min="0.5" step="0.5">
+
+<button onclick="addtocart('Bolo red velvet', 35, 'b1', 'kg')">
+  Adicionar
+</button>
+  </div>
+
+</div>
+
+<div id="cart-info"></div>
+
+<div style="text-align:center; margin-top:20px;">
+  <button class="btn" onclick="window.location.href='index.html'">Voltar</button>
+  <button class="btn" onclick="window.location.href='carrinho.html'">Carrinho</button>
+</div>
+
+</main>
+
+<div id="aviso-carrinho"></div>
+
+<script src="js/script.js"></script>
+<script>
+function addtocart(nome, preco, imagem) {
+  let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+  let existente = carrinho.find(item => item.nome === nome);
+
+  if (existente) {
+    existente.quantidade++;
+  } else {
+    carrinho.push({
+      nome: nome,
+      preco: preco,
+      quantidade: 1,
+      img: imagem
+    });
+  }
+
+  localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+  // Feedback visual
+  alert("Adicionado ao carrinho 🛒");
+}
+</script>
+</body>
+</html>

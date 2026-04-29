@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - Delícias da Paty</title>
+
+<style>
+body{font-family:Arial;background:#f3d2bf;margin:0}
+header{background:#e6b8a2;color:#fff;padding:15px;text-align:center;font-size:20px}
+.container{display:flex;flex-wrap:wrap;gap:20px;padding:15px}
+.cart{flex:2}
+.item{display:flex;gap:10px;align-items:center;background:#fff;padding:10px;border-radius:12px;margin-bottom:10px}
+.item img{width:60px;border-radius:10px}
+.item-info{flex:1}
+.qty button{background:#e6b8a2;color:#fff;border:none;padding:5px 8px;border-radius:5px}
+.summary{flex:1;background:#fff;padding:15px;border-radius:12px}
+.total{font-size:18px;margin:10px 0}
+select,input,.buy-btn{width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid #ccc}
+.buy-btn{background:#25D366;color:#fff;border:none;font-size:16px}
+
+@media(max-width:768px){
+.container{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Seu Pedido</header>
+
+<div class="container">
+
+<div class="cart" id="cart"></div>
+
+<div class="summary">
+<h3>Resumo</h3>
+
+<p id="itens"></p>
+<p id="subtotal"></p>
+<p id="frete"></p>
+<p id="total"></p>
+
+<label>Pagamento:</label>
+<select id="pagamento">
+<option>Cartão na entrega</option>
+<option>Pix</option>
+<option>Dinheiro</option>
+</select>
+
+<div id="trocoBox" style="display:none;">
+<input type="number" id="troco" placeholder="Troco para quanto?">
+</div>
+
+<label>Entrega:</label>
+<select id="tipo">
+<option value="retirada">Retirada</option>
+<option value="entrega">Entrega (+ R$10)</option>
+</select>
+
+<div id="enderecoBox" style="display:none;">
+<input type="text" id="rua" placeholder="Rua">
+<input type="text" id="numero" placeholder="Número">
+<input type="text" id="bairro" placeholder="Bairro">
+<input type="text" id="complemento" placeholder="Complemento">
+<input type="text" id="referencia" placeholder="Referência">
+</div>
+
+<button class="buy-btn" onclick="finalizar()">Finalizar no WhatsApp</button>
+
+</div>
+</div>
+
+<script>
+let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+function render(){
+let cart = document.getElementById('cart');
+cart.innerHTML = '';
+
+let subtotal = 0, itens = 0;
+
+carrinho.forEach((item,i)=>{
+
+subtotal += item.preco * item.quantidade;
+itens += item.quantidade;
+
+let qtd = item.tipo === 'kg'
+? item.quantidade.toFixed(1)+' kg'
+: item.quantidade+' un';
+
+cart.innerHTML += `
+<div class="item">
+<img src="${item.img || ''}">
+<div class="item-info">
+<b>${item.nome}</b><br>
+R$ ${item.preco.toFixed(2)}
+</div>
+
+<div class="qty">
+<button onclick="menos(${i})">-</button>
+${qtd}
+<button onclick="mais(${i})">+</button>
+</div>
+</div>`;
+});
+
+document.getElementById('itens').innerText = "Itens: " + itens;
+document.getElementById('subtotal').innerText = "Subtotal: R$ " + subtotal.toFixed(2);
+
+calcularTotal();
+}
+
+function calcularTotal(){
+let subtotal = carrinho.reduce((t,i)=>t+i.preco*i.quantidade,0);
+let tipo = document.getElementById('tipo').value;
+let frete = tipo === 'entrega' ? 10 : 0;
+
+document.getElementById('frete').innerText = frete ? "Frete: R$ 10" : "Sem frete";
+document.getElementById('total').innerText = "Total: R$ " + (subtotal+frete).toFixed(2);
+}
+
+function mais(i){carrinho[i].quantidade++; salvar();}
+function menos(i){carrinho[i].quantidade>1?carrinho[i].quantidade--:carrinho.splice(i,1); salvar();}
+
+function salvar(){
+localStorage.setItem('carrinho', JSON.stringify(carrinho));
+render();
+}
+
+document.getElementById('tipo').onchange = ()=>{
+document.getElementById('enderecoBox').style.display =
+document.getElementById('tipo').value==='entrega'?'block':'none';
+calcularTotal();
+};
+
+document.getElementById('pagamento').onchange = ()=>{
+document.getElementById('trocoBox').style.display =
+document.getElementById('pagamento').value==='Dinheiro'?'block':'none';
+};
+
+function finalizar(){
+
+if(carrinho.length===0)return alert('Carrinho vazio');
+
+let tipo = document.getElementById('tipo').value;
+let pagamento = document.getElementById('pagamento').value;
+
+let subtotal = carrinho.reduce((t,i)=>t+i.preco*i.quantidade,0);
+let frete = tipo==='entrega'?10:0;
+
+let msg = 'Olá! Quero fazer um pedido:%0A%0A';
+
+carrinho.forEach(i=>{
+let qtd = i.tipo==='kg'?i.quantidade.toFixed(1)+' kg':i.quantidade+' un';
+msg += `- ${i.nome} (${qtd})%0A`;
+});
+
+msg += `%0ASubtotal: R$ ${subtotal.toFixed(2)}`;
+msg += `%0AFrete: R$ ${frete}`;
+msg += `%0ATotal: R$ ${(subtotal+frete).toFixed(2)}`;
+msg += `%0AEntrega: ${tipo}`;
+
+if(tipo==='entrega'){
+msg += `%0AEndereço: ${rua.value}, ${numero.value} - ${bairro.value}`;
+if(complemento.value) msg += ` (${complemento.value})`;
+if(referencia.value) msg += ` | Ref: ${referencia.value}`;
+}
+
+msg += `%0APagamento: ${pagamento}`;
+
+if(pagamento==='Dinheiro' && troco.value){
+msg += `%0ATroco para: R$ ${troco.value}`;
+}
+
+window.open(`https://wa.me/5511995289110?text=${msg}`);
+}
+
+render();
+</script>
+
+</body>
+</html>

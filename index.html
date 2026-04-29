@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delícias da Paty</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="imagens/logo.png" class="logo" alt="Logo Delícias da Paty">
+  <h1>Delícias da Paty</h1>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="contato.html">Contato</a></li>
+    <li><a href="bolo-recheado.html">Bolos</a></li>
+    <li><a href="caseirinho.html">Caseirinhos</a></li>
+    <li><a href="cuca-tortas.html">Cucas e Tortas</a></li>
+    <li><a href="carrinho.html">Carrinho 🛒</a></li>
+  </ul>
+</nav>
+
+<h2>Mais pedidos 🔥</h2>
+
+<div class="menu">
+
+  <div class="card">
+    <img src="imagens/bolo-chocolate-belga.png" alt="Bolo de Chocolate">
+    <h3>Bolo de Chocolate</h3>
+    <p class="price">R$ 35/kg</p>
+
+    <div class="controls">
+      <input type="number" id="b1" value="1" min="0.5" step="0.5">
+
+      <button onclick="adicionarComQtd('Bolo de Chocolate', 35, 'b1')">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="imagens/Ninho-com-morango.png" alt="Bolo Ninho com Morango">
+    <h3>Bolo Ninho com Morango</h3>
+    <p class="price">R$ 37/kg</p>
+
+    <div class="controls">
+      <input type="number" id="b2" value="1" min="0.5" step="0.5">
+
+      <button onclick="adicionarComQtd('Bolo Ninho com Morango', 37, 'b2')">
+        Adicionar
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div id="aviso-carrinho"></div>
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>

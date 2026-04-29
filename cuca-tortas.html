@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cucas e Tortas - Delícias da Paty</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+
+  <style>
+    body {
+      font-family: 'Segoe UI';
+      margin: 0;
+      background: #fff4e6;
+    }
+
+    header {
+      background: #fde2d2;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #f9c7aa;
+      padding: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      width: 250px;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background: #f3b889;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #cart-info {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    #aviso-carrinho {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: green;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cucas e Tortas</h1>
+</header>
+
+<nav>
+  <ul>
+   <li><a href="index.html">Início</a></li>
+<li><a href="bolo-recheado.html">Bolos Recheados</a></li>
+<li><a href="caseirinho.html">Caseirinho</a></li>
+<li><a href="carrinho.html">Carrinho 🛒</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="menu">
+
+    <div class="card">
+      <img src="imagens/cuca-de-Banana.jpg">
+      <h3>Cuca de Banana</h3>
+      <p>R$ 25,00</p>
+      <input type="number" id="qtd-banana" value="1" min="1">
+      <button class="btn" onclick="addtocart('Cuca de Banana',25,'qtd-banana')">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="imagens/cuca-de-uva.jpg">
+      <h3>Cuca de Uva</h3>
+      <p>R$ 29,00</p>
+      <input type="number" id="qtd-uva" value="1" min="1">
+      <button class="btn" onclick="addtocart('Cuca de Uva',29,'qtd-uva')">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="imagens/cuca-de-maça.jpg">
+      <h3>Cuca de Maçã</h3>
+      <p>R$ 35,00</p>
+      <input type="number" id="qtd-maca" value="1" min="1">
+      <button class="btn" onclick="addtocart('Cuca de Maçã',35,'qtd-maca')">Adicionar</button>
+    </div>
+
+    <div class="card">
+      <img src="imagens/torta-holandeza.jpg">
+      <h3>Torta Holandesa</h3>
+      <p>R$ 30,00</p>
+      <input type="number" id="qtd-holandesa" value="1" min="1">
+      <button class="btn" onclick="addtocart('Torta Holandesa',30,'qtd-holandesa')">Adicionar</button>
+    </div>
+
+  
+  </div>
+
+  <div id="cart-info"></div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <button class="btn" onclick="window.location.href='index.html'">Voltar</button>
+    <button class="btn" onclick="window.location.href='carrinho.html'">Carrinho</button>
+  </div>
+
+</main>
+
+<div id="aviso-carrinho"></div>
+
+<script src="js/script.js"></script>
+<script>
+function addtocart(nome, preco, imagem) {
+  let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+  let existente = carrinho.find(item => item.nome === nome);
+
+  if (existente) {
+    existente.quantidade++;
+  } else {
+    carrinho.push({
+      nome: nome,
+      preco: preco,
+      quantidade: 1,
+      img: imagem
+    });
+  }
+
+  localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+  // Feedback visual
+  alert("Adicionado ao carrinho 🛒");
+}
+</script>
+
+</body>
+</html>
